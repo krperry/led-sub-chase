@@ -1,0 +1,21 @@
+# Changelog
+
+The version is in `main.py` and `pyproject.toml`, and a test checks that they
+match.
+
+## 1.0.0, 24 December 2026
+
+The first version. The automatic tests pass, but blind players have not tested
+it yet, and their reports are very welcome.
+
+- Standard and challenge searches, a rescue game, and custom searches
+- Active sonar with eight directions and a rough distance
+- Passive sonar that knocks quicker when the target is nearer
+- Markers you can drop or throw, and pulses to dodge
+- A target that is hidden from everyone alike
+- Speech through JAWS, NVDA, other screen readers or Windows
+- Stereo, or mono with ticks to count
+- Practice, sound lessons and a sound quiz
+- An opening announcement and the script that makes it
+- A Windows installer
+- Open source under the MIT License

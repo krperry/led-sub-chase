@@ -1,0 +1,189 @@
+# LED Sub Chase
+
+A sonar search game in the style of the LED handhelds of the late 1970s. A
+target hides under 80 squares of water, and nobody can see it. You find it by
+listening to your sonar, or by reading the same sonar as lights. Blind and
+sighted players get exactly the same clues.
+
+It is a make-believe game about listening. It is not a model of real sonar or
+of anything military.
+
+## Start
+
+On Windows, download the installer from the [latest
+release](https://github.com/krperry/led-sub-chase/releases/latest) and run it.
+You do not need Python or an administrator password. The installer is not
+signed, so Windows may warn about it.
+
+To run from the source code instead, install [uv](https://docs.astral.sh/uv/)
+and use:
+
+    uv run main.py
+
+It speaks through JAWS, NVDA or another running screen reader, and uses
+Windows speech if there is none.
+
+New to the game? Open Practice, then Learn the sounds.
+[ACCESSIBILITY.md](ACCESSIBILITY.md) teaches the whole game by ear.
+
+## How to play
+
+1. Press the Space bar to start.
+2. Press P. The echo tells you the direction, and then the distance.
+3. Steer that way with the arrow keys, and ping again.
+4. When you are near, hold the Space bar, aim with the arrow keys, and let go.
+   Or just tap it to drop a marker right below you.
+5. Think ahead. The target keeps moving while your marker sinks.
+6. When you hear an alarm, a pulse is coming. Move out of its way.
+
+## Keys
+
+| Key | What it does |
+|---|---|
+| Arrows | Steer. Up is north and right is east. Hold one to keep moving. |
+| P | Active sonar: send a ping |
+| Space bar | Tap to drop a marker below you. Hold it and press arrows to aim up to 2 steps away, then let go. |
+| T | Passive sonar on or off |
+| G | The last echo: direction, distance and how old it is |
+| S | Score, targets and time left |
+| A | Markers left |
+| H | Hull |
+| L | Where the ship is |
+| I | Incoming pulses that you have noticed |
+| Backspace | The last message again |
+| F1 | What to do now. Press it again for the full help page. |
+| Escape | Stop the game and open the game menu |
+
+The question keys never change the game.
+
+## Rules
+
+- The water has 10 columns and 8 rows. You start in the south.
+- **Active sonar** tells one of eight directions, and a rough distance. It
+  needs 2 seconds to charge. The target may hear it and turn, and it may send
+  its next pulse sooner.
+- **Passive sonar** knocks by itself, quicker when the target is nearer. It
+  does not tell the direction.
+- **Markers** sink for 1 to 1.8 seconds. A marker finds a target on its own
+  square or any square around it: 200 points in the middle, 100 beside it. You
+  have 20. Each one is used up, whether it finds anything or not.
+- **Pulses** come from the target and go straight to where you were, one
+  square each half second, and on past it. You notice them within 4 squares.
+  Your hull can take three hits.
+- After each target a new one starts at least 5 steps away, if the water has
+  room.
+- The game ends after 3 minutes, when your markers are gone, or when your hull
+  is gone.
+
+| Difficulty | One bell means | Marker sinks for | Target moves every | Pulses every |
+|---|---|---|---|---|
+| Easy | 2 steps | 1 second | 2.4 seconds | 12 to 18 seconds |
+| Standard | 3 steps | 1.4 seconds | 1.7 seconds | 8 to 14 seconds |
+| Challenging | 4 steps | 1.8 seconds | 1.1 seconds | 5 to 9 seconds |
+
+## Kinds of games
+
+- **Standard search** and **Challenge search:** each keeps its own high score.
+- **Rescue the drones:** find lost survey drones and drop beacons. Nothing
+  attacks you.
+- **Custom search:** choose the difficulty, time, markers, and whether pulses
+  come.
+- **Practice:** a target standing still, directions only, distance only,
+  marker timing with a target you can hear and see, dodging, and a moving
+  target. There is no clock and nothing harms you.
+
+## Settings
+
+The game remembers your choices and high scores in `%APPDATA%\LED Sub Chase`.
+
+- Sounds for blind players: on or off. When off, a game has only the arcade
+  sounds and no speech.
+- Announcements: full, short or off
+- Speakers: stereo or mono. Mono replaces left and right with ticks that you
+  can count.
+
+- Volumes: a master volume and one for each kind of sound. Each can be turned
+  off.
+- Display: brightness, high contrast, full screen. The window can be any size.
+- Opening announcement: on, off, or play it now
+- Try the sound device again: if it did not open at the start
+- Restore the default settings: asks first
+
+Settings change what you hear and see. They never make the game easier. Your
+screen reader sets the volume of the speech.
+
+## Menus
+
+Use Up and Down Arrow or Tab, then Enter or Right Arrow. Left Arrow or Escape
+goes back. The mouse also works, but is never needed. Leaving the window stops
+the game. When you go on, three ticks count you in.
+
+## Opening announcement
+
+An announcer welcomes you each time the game starts. Any key skips it, and it
+can be turned off or played again in Settings. The words are in
+`assets/announcement.txt`. This makes `assets/welcome.wav` from them:
+
+    uv run make_announcement.py
+
+That uses Windows speech. To use a better voice, record the words and the last
+line as two 16-bit WAV files:
+
+    uv run make_announcement.py --voice words.wav --call shout.wav
+
+The other sounds in it are made by `sounds.py`. There is no music. If the file
+is missing, the game's own speech welcomes you.
+
+## Build the Windows installer
+
+    pwsh -File build.ps1
+
+This compiles the game with PyInstaller, runs a self-test on the result and
+makes `dist/LEDSubChaseSetup-<version>.exe` with Inno Setup 6. The installer
+needs no administrator password, and players do not need Python. If Inno Setup
+is not in `C:\tools\Inno Setup 6`, change the path in `build.ps1`.
+
+The game is made for Windows. The rules, sounds and picture should also work
+on Linux and macOS, but that has not been tried.
+
+## Make a release
+
+1. Set the new version in `main.py` and `pyproject.toml`.
+2. Add a part for it to the top of `CHANGELOG.md`.
+3. Commit and push to `main`.
+4. Run `pwsh -File release.ps1`.
+
+This runs the tests, builds the installer, and publishes it on GitHub with the
+changelog's part as the notes. You need the [GitHub command
+line](https://cli.github.com/).
+
+## Files
+
+- `game.py`: the rules, with no sound, picture or keys
+
+- `engine.py`: the steady clock under the rules
+- `main.py`: this game's keys, words and use of sounds
+- `shell.py`: menus, speech, settings and the window
+- `sounds.py` and `waves.py`: every sound, made from arithmetic
+- `picture.py` and `panel.py`: the drawing
+- `make_announcement.py`, `make_icon.py` and `make_help.py`: make the files in
+  `assets`
+- `tests/`: run with `uv run pytest`
+
+More to read: [ARCHITECTURE.md](ARCHITECTURE.md), [RESEARCH.md](RESEARCH.md),
+[TESTING.md](TESTING.md), [CHECKLIST.md](CHECKLIST.md),
+[CHANGELOG.md](CHANGELOG.md) and [ANNOUNCEMENT.md](ANNOUNCEMENT.md).
+
+## License and credits
+
+LED Sub Chase is open source under the [MIT License](LICENSE). It is by Ken
+Perry and builds on [LED Baseball](https://github.com/krperry/led-baseball)
+and [LED Football](https://github.com/krperry/mattal-football).
+
+The installer also contains Python, pygame-ce (LGPL), numpy,
+accessible_output2 and other libraries under their own licenses. Their texts
+are in the `licenses` folder where the game is installed.
+
+This is a new game in the style of the late 1970s. It is not connected with
+Mattel or any other maker, and contains no part of their programs, manuals or
+artwork.

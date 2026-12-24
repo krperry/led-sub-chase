@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>LED Sub Chase help</title>
+<style>
+:root { color-scheme: light dark; }
+body { max-width: 44rem; margin: 0 auto; padding: 1.5rem;
+       font: 1.125rem/1.6 Arial, Helvetica, sans-serif; }
+h1, h2, h3 { line-height: 1.2; }
+h2 { margin-top: 2.2rem; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+th, td { border: 1px solid; padding: .45rem .7rem; text-align: left;
+         vertical-align: top; }
+li { margin: .4rem 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>LED Sub Chase help</h1>
+<nav aria-labelledby="contents">
+<h2 id="contents">On this page</h2>
+<ul>
+<li><a href="#start">Start</a></li>
+<li><a href="#how-to-play">How to play</a></li>
+<li><a href="#keys">Keys</a></li>
+<li><a href="#rules">Rules</a></li>
+<li><a href="#kinds-of-games">Kinds of games</a></li>
+<li><a href="#settings">Settings</a></li>
+<li><a href="#menus">Menus</a></li>
+<li><a href="#by-ear">Playing LED Sub Chase by ear</a></li>
+</ul>
+</nav>
+<p>A sonar search game in the style of the LED handhelds of the late 1970s. A target hides under 80 squares of water, and nobody can see it. You find it by listening to your sonar, or by reading the same sonar as lights. Blind and sighted players get exactly the same clues.</p>
+<p>It is a make-believe game about listening. It is not a model of real sonar or of anything military.</p>
+<h2 id="start">Start</h2>
+<p>On Windows, download the installer from the <a href="https://github.com/krperry/led-sub-chase/releases/latest">latest release</a> and run it. You do not need Python or an administrator password. The installer is not signed, so Windows may warn about it.</p>
+<p>To run from the source code instead, install <a href="https://docs.astral.sh/uv/">uv</a> and use:</p>
+<pre><code>uv run main.py</code></pre>
+<p>It speaks through JAWS, NVDA or another running screen reader, and uses Windows speech if there is none.</p>
+<p>New to the game? Open Practice, then Learn the sounds. <a href="#by-ear">ACCESSIBILITY.md</a> teaches the whole game by ear.</p>
+<h2 id="how-to-play">How to play</h2>
+<ol><li>Press the Space bar to start.</li>
+<li>Press P. The echo tells you the direction, and then the distance.</li>
+<li>Steer that way with the arrow keys, and ping again.</li>
+<li>When you are near, hold the Space bar, aim with the arrow keys, and let go. Or just tap it to drop a marker right below you.</li>
+<li>Think ahead. The target keeps moving while your marker sinks.</li>
+<li>When you hear an alarm, a pulse is coming. Move out of its way.</li></ol>
+<h2 id="keys">Keys</h2>
+<table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Arrows</th><td>Steer. Up is north and right is east. Hold one to keep moving.</td></tr>
+<tr><th scope="row">P</th><td>Active sonar: send a ping</td></tr>
+<tr><th scope="row">Space bar</th><td>Tap to drop a marker below you. Hold it and press arrows to aim up to 2 steps away, then let go.</td></tr>
+<tr><th scope="row">T</th><td>Passive sonar on or off</td></tr>
+<tr><th scope="row">G</th><td>The last echo: direction, distance and how old it is</td></tr>
+<tr><th scope="row">S</th><td>Score, targets and time left</td></tr>
+<tr><th scope="row">A</th><td>Markers left</td></tr>
+<tr><th scope="row">H</th><td>Hull</td></tr>
+<tr><th scope="row">L</th><td>Where the ship is</td></tr>
+<tr><th scope="row">I</th><td>Incoming pulses that you have noticed</td></tr>
+<tr><th scope="row">Backspace</th><td>The last message again</td></tr>
+<tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr>
+<tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr></tbody></table>
+<p>The question keys never change the game.</p>
+<h2 id="rules">Rules</h2>
+<ul><li>The water has 10 columns and 8 rows. You start in the south.</li>
+<li><strong>Active sonar</strong> tells one of eight directions, and a rough distance. It needs 2 seconds to charge. The target may hear it and turn, and it may send its next pulse sooner.</li>
+<li><strong>Passive sonar</strong> knocks by itself, quicker when the target is nearer. It does not tell the direction.</li>
+<li><strong>Markers</strong> sink for 1 to 1.8 seconds. A marker finds a target on its own square or any square around it: 200 points in the middle, 100 beside it. You have 20. Each one is used up, whether it finds anything or not.</li>
+<li><strong>Pulses</strong> come from the target and go straight to where you were, one square each half second, and on past it. You notice them within 4 squares. Your hull can take three hits.</li>
+<li>After each target a new one starts at least 5 steps away, if the water has room.</li>
+<li>The game ends after 3 minutes, when your markers are gone, or when your hull is gone.</li></ul>
+<table><thead><tr><th scope="col">Difficulty</th><th scope="col">One bell means</th><th scope="col">Marker sinks for</th><th scope="col">Target moves every</th><th scope="col">Pulses every</th></tr></thead><tbody><tr><th scope="row">Easy</th><td>2 steps</td><td>1 second</td><td>2.4 seconds</td><td>12 to 18 seconds</td></tr>
+<tr><th scope="row">Standard</th><td>3 steps</td><td>1.4 seconds</td><td>1.7 seconds</td><td>8 to 14 seconds</td></tr>
+<tr><th scope="row">Challenging</th><td>4 steps</td><td>1.8 seconds</td><td>1.1 seconds</td><td>5 to 9 seconds</td></tr></tbody></table>
+<h2 id="kinds-of-games">Kinds of games</h2>
+<ul><li><strong>Standard search</strong> and <strong>Challenge search:</strong> each keeps its own high score.</li>
+<li><strong>Rescue the drones:</strong> find lost survey drones and drop beacons. Nothing attacks you.</li>
+<li><strong>Custom search:</strong> choose the difficulty, time, markers, and whether pulses come.</li>
+<li><strong>Practice:</strong> a target standing still, directions only, distance only, marker timing with a target you can hear and see, dodging, and a moving target. There is no clock and nothing harms you.</li></ul>
+<h2 id="settings">Settings</h2>
+<p>The game remembers your choices and high scores in <code>%APPDATA%\LED Sub Chase</code>.</p>
+<ul><li>Sounds for blind players: on or off. When off, a game has only the arcade sounds and no speech.</li>
+<li>Announcements: full, short or off</li>
+<li>Speakers: stereo or mono. Mono replaces left and right with ticks that you can count.</li></ul>
+<ul><li>Volumes: a master volume and one for each kind of sound. Each can be turned off.</li>
+<li>Display: brightness, high contrast, full screen. The window can be any size.</li>
+<li>Opening announcement: on, off, or play it now</li>
+<li>Try the sound device again: if it did not open at the start</li>
+<li>Restore the default settings: asks first</li></ul>
+<p>Settings change what you hear and see. They never make the game easier. Your screen reader sets the volume of the speech.</p>
+<h2 id="menus">Menus</h2>
+<p>Use Up and Down Arrow or Tab, then Enter or Right Arrow. Left Arrow or Escape goes back. The mouse also works, but is never needed. Leaving the window stops the game. When you go on, three ticks count you in.</p>
+<h2 id="by-ear">Playing LED Sub Chase by ear</h2>
+<p>You need no sight, no stereo and no fast speech to play. The sounds and the picture show the same game at the same moment. Neither tells more than the other, and playing by ear is not an easier game.</p>
+<h3 id="the-first-ten-minutes">The first ten minutes</h3>
+<ol><li>In the main menu, open Practice, then Learn the sounds. Play the eight echoes. Rising is north, falling is south, level is straight east or west.</li>
+<li>Go back and open Target standing still. Press Space to start, then P. Listen for the direction, then count the bells.</li>
+<li>Steer that way and press P again. With one bell, tap the Space bar.</li>
+<li>Open Distance only. Steer until the knocks are as quick as they get.</li>
+<li>Open Dodging. When you hear the alarm, move sideways.</li></ol>
+<h3 id="the-echo">The echo</h3>
+<p>First comes the direction, then the distance.</p>
+<table><thead><tr><th scope="col">Direction</th><th scope="col">Sound</th><th scope="col">Stereo</th><th scope="col">Mono</th></tr></thead><tbody><tr><th scope="row">North</th><td>rises</td><td>middle</td><td>no ticks</td></tr>
+<tr><th scope="row">North east</th><td>rises</td><td>right</td><td>high ticks after</td></tr>
+<tr><th scope="row">East</th><td>level</td><td>right</td><td>high ticks after</td></tr>
+<tr><th scope="row">South east</th><td>falls</td><td>right</td><td>high ticks after</td></tr>
+<tr><th scope="row">South</th><td>falls</td><td>middle</td><td>no ticks</td></tr>
+<tr><th scope="row">South west</th><td>falls</td><td>left</td><td>low ticks before</td></tr>
+<tr><th scope="row">West</th><td>level</td><td>left</td><td>low ticks before</td></tr>
+<tr><th scope="row">North west</th><td>rises</td><td>left</td><td>low ticks before</td></tr>
+<tr><th scope="row">Right below</th><td>a quick trill</td><td>middle</td><td>no ticks</td></tr></tbody></table>
+<p>Then count the bells. One bell is the nearest. How many steps a bell means depends on the difficulty: 2, 3 or 4.</p>
+<p>The picture shows the same: one of nine lights for the direction, and one light for each bell. The target itself is never drawn, except in Marker timing.</p>
+<h3 id="every-other-sound">Every other sound</h3>
+<table><thead><tr><th scope="col">What it is</th><th scope="col">What you hear</th></tr></thead><tbody><tr><th scope="row">Passive sonar</th><td>A knock. Nearer is higher and more often, in five steps.</td></tr>
+<tr><th scope="row">Your ping goes out</th><td>One long high bell</td></tr>
+<tr><th scope="row">The sonar is still charging</th><td>Two dull taps</td></tr>
+<tr><th scope="row">The ship moves</th><td>A chug. The note is higher farther north, and the side is where the ship is on the water.</td></tr>
+<tr><th scope="row">Edge of the water</th><td>A low thud</td></tr>
+<tr><th scope="row">Aiming</th><td>A short buzz for each step, higher to the north</td></tr>
+<tr><th scope="row">A marker drops</th><td>A splash</td></tr>
+<tr><th scope="row">A marker sinks</th><td>Four notes, each lower than the last</td></tr>
+<tr><th scope="row">Nothing there</th><td>A thump. If a rattle follows, the target was within 3 squares of the marker.</td></tr>
+<tr><th scope="row">Target tagged</th><td>Three rising bells, or four when it was in the middle</td></tr>
+<tr><th scope="row">A pulse is noticed</th><td>One high beep, then the buzz</td></tr>
+<tr><th scope="row">A pulse comes nearer</th><td>A buzz each half second. The side is its side, and it is higher when it is north of you.</td></tr>
+<tr><th scope="row">The pulse is gone</th><td>A falling chirp</td></tr>
+<tr><th scope="row">The ship is hit</th><td>A crash</td></tr>
+<tr><th scope="row">Clock</th><td>A thin tick at 30 and 10 seconds, and in the last 5</td></tr></tbody></table>
+<p>Pulses have a channel of their own, louder than the rest, so no other sound can cut them off.</p>
+<h3 id="finding-the-target">Finding the target</h3>
+<ul><li><strong>Bearings cross.</strong> Ping, move a few steps to the side, and ping again. The target is where both directions meet.</li>
+<li><strong>Echoes get old.</strong> The target moves on. Press G to hear how old the last echo is, and where you were when you got it.</li>
+<li><strong>Use the knocks.</strong> Between pings, a quicker knock means you are getting warmer.</li>
+<li><strong>Lead it.</strong> If two echoes show the target going east, aim a step farther east.</li></ul>
+<h3 id="dodging">Dodging</h3>
+<p>The pulse goes to where your ship was when it was sent, and straight on. If it comes from the north or south, go east or west. If it comes from one side, go north or south. One or two steps are enough.</p>
+<h3 id="exercises">Exercises</h3>
+<ol><li><strong>Name the direction.</strong> Use the sound quiz until you get ten in a row.</li>
+<li><strong>Two pings.</strong> In Directions only, find the target with as few pings as you can.</li>
+<li><strong>No ping.</strong> In Distance only, stop where the knocks are quickest, then drop a marker.</li>
+<li><strong>Lead.</strong> In Marker timing, tag the target in the middle three times.</li>
+<li><strong>Dodge.</strong> Let ten pulses go by without a hit.</li></ol>
+<h3 id="left-and-right-with-one-ear-or-one-speaker">Left and right with one ear or one speaker</h3>
+<p>Choose mono under Speakers in Settings. Ticks then take the place of left and right:</p>
+<ul><li><strong>Low ticks before a sound:</strong> it is to the left.</li>
+<li><strong>High ticks after a sound:</strong> it is to the right.</li>
+<li><strong>How many ticks:</strong> one is near, two is farther, three is far.</li>
+<li><strong>No ticks:</strong> it is straight ahead.</li></ul>
+<h3 id="speech">Speech</h3>
+<p>The game speaks through JAWS, NVDA or another running screen reader, or else Windows speech. Nothing you must react to is ever told by speech alone. When you ask a question during play, the game's sounds get softer for a moment so you can hear the answer.</p>
+<p>Settings, then Announcements, has three choices:</p>
+<ul><li><strong>Full:</strong> every result.</li>
+<li><strong>Short:</strong> fewer words.</li>
+<li><strong>Off:</strong> only what you must act on.</li></ul>
+<p>Backspace says the last message again.</p>
+<h3 id="if-something-is-wrong">If something is wrong</h3>
+<ul><li><strong>No sounds:</strong> open Settings and choose Try the sound device again. Then look at the master volume.</li>
+<li><strong>No speech:</strong> make sure your screen reader is running, and that Sounds for blind players is on.</li>
+<li><strong>One sound hides another:</strong> turn that kind of sound down under Settings, then Volumes.</li>
+<li><strong>Lost in a game:</strong> press Escape. Everything stops, and stays stopped until you go on.</li></ul>
+<h3 id="what-has-not-been-tested">What has not been tested</h3>
+<p>The automatic tests check that sounds match the game, and that a scripted player can play using only the sounds. When this was written, no blind person had tested version 1.0.0. Nor had it been tried with each screen reader, or by a person judging whether the sounds are pleasant and easy to tell apart. Please report what you find at <a href="https://github.com/krperry/led-sub-chase/issues">the project's issues page</a>.</p>
+</main>
+</body>
+</html>
