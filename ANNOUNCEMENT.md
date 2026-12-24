@@ -2,7 +2,7 @@
 
 Somewhere under the water is a target that nobody can see. LED Sub Chase is a
 new game in the style of the little LED handhelds of the late 1970s. It is a
-free Windows game for blind and sighted players alike.
+free Windows game.
 
 You steer a ship and send out a ping. The echo rises for north and falls for
 south, and comes from the left for west and the right for east. Then count the

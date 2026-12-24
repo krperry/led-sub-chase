@@ -63,7 +63,7 @@ GUIDE = [
 
 class App(Shell):
     NAME = "LED Sub Chase"
-    VERSION = "1.0.0"                    # keep the same as pyproject.toml
+    VERSION = "1.0.1"                    # keep the same as pyproject.toml
     CHANNELS = {
         "danger": "Danger volume", "sonar": "Echo volume",
         "passive": "Passive sonar volume", "ship": "Ship volume",
