@@ -167,6 +167,17 @@ The question keys never change the game.
   marker timing with a target you can hear and see, dodging, and a moving
   target. There is no clock and nothing harms you.
 
+## Options of the extended games
+
+The Custom search uses these. The other searches have settings of their own.
+
+- **Difficulty:** easy; standard; challenging. At first standard.
+- **Seconds to play:** 60, 120, 180 or 300. At first 180.
+- **Markers:** 10, 20 or 30. At first 20.
+- **Incoming pulses:** on at first
+- **Practice:** Target standing still; Directions only; Distance only; Marker
+  timing; Dodging; Moving target; Practice guide.
+
 ## Settings
 
 The game remembers your choices and high scores in `%APPDATA%\LED Sub Chase`.
