@@ -1,6 +1,7 @@
 """Draws the water, the sonar and the numbers."""
 import pygame
 
+import classic
 from game import (COLUMNS, LEFT, PASSIVE, RIGHT, ROWS, TURNS, UP)
 from panel import BLACK, OFF, RED, WHITE, YELLOW, Panel
 
@@ -91,6 +92,26 @@ class Water(Panel):
         self.text(surface, "FAR", (1107, 620), 18)
         if not game.passive_on:
             self.text(surface, "OFF", (1107, 650), 22, YELLOW)
+
+    # ---- the original game -----------------------------------------------
+    def original(self, surface, game) -> None:
+        """A round screen with 7 columns and 3 rows, and two digits."""
+        def place(where):
+            return 600 + (where[0] - 3) * 78, 530 - where[1] * 100
+
+        self.window(surface, (600, 24), "SCORE", f"{game.score:2d}", 28)
+        for size in (70, 145, 220, 292):
+            pygame.draw.circle(surface, (70, 90, 120), (600, 430), size, 2)
+        for row in range(classic.ROWS):
+            for column in range(classic.COLUMNS):
+                self.light(surface, place((column, row)), "off")
+        for spot in game.dots():
+            self.light(surface, place(spot), "diamond", YELLOW, 15)
+        self.light(surface, place(game.ship), "dot", RED, 22)
+        for y, name, value in ((300, "DEPTH CHARGES", game.charges),
+                               (420, "SUNK", game.sunk)):
+            self.text(surface, name, (1020, y), 20)
+            self.text(surface, str(value), (1020, y + 36), 34)
 
 
 def draw_icon(big: pygame.Surface) -> None:

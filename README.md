@@ -1,12 +1,14 @@
 # LED Sub Chase
 
-A sonar search game in the style of the LED handhelds of the late 1970s. A
-target hides under 80 squares of water, and nobody can see it. You find it by
-listening to your sonar, or by reading the same sonar as lights. Blind and
-sighted players get exactly the same clues.
+Mattel's Sub Chase of 1978, made again for blind and sighted players. You can
+play it entirely by ear. Sighted players get a screen made of lights. Both
+play the same game by the same rules.
 
-It is a make-believe game about listening. It is not a model of real sonar or
-of anything military.
+Nobody can see the submarine. The handheld told its place by beeps, and so
+does this game.
+
+Play starts the original. Everything that is different from it is a choice in
+Options, such as newer kinds of game.
 
 ## Start
 
@@ -23,10 +25,70 @@ and use:
 It speaks through JAWS, NVDA or another running screen reader, and uses
 Windows speech if there is none.
 
-New to the game? Open Practice, then Learn the sounds.
+New to the game? Open Help, then Learn the sounds.
 [ACCESSIBILITY.md](ACCESSIBILITY.md) teaches the whole game by ear.
 
 ## How to play
+
+The sea has 7 columns and 3 rows. Your ship starts in the middle. Press Space
+to start. Each press of an arrow is one step.
+
+Your steps have a note for the row, low at the bottom and high at the top, and
+you hear the column from left to right.
+
+Silence means that the submarine is far away. Slow beeps mean that it is in
+the column to your left or right. Fast beeps mean that it is in your column:
+above you, below you, or right under your ship.
+
+Space drops a depth charge under your ship. You have 30 for the whole game. A
+hit on the first try is 5 points, on the second 3, on the third 2, and later
+1. Then there is a new submarine.
+
+The submarine moves about every 3 seconds. So when the beeps change, follow
+it.
+
+Watch out for torpedoes! They cross the sea from one side to the other and
+hiss in the note of their row. If you hear quick high beeps, it is in your
+row. Go up or down at once! If it hits you, the game is over.
+
+To ask: S for the points and depth charges, L for your place, T for the
+torpedo, B for the beeps, and G for everything.
+
+| Key | What it does |
+|---|---|
+| Space bar | Start. Then drop a depth charge. |
+| Arrows | One step for each press |
+| S | Points and depth charges |
+| L | Your place |
+| B | What the beeps mean now |
+| T | The torpedo |
+| G | Everything about the game |
+| Backspace | The last message again |
+| F1 | What to do now. Press it again for the full help page. |
+| Escape | Stop the game and open the game menu |
+
+## Options
+
+- **Kind of game:** the original, or one of the newer kinds below
+- **Speed:** regular, half speed, 50 percent faster or super fast
+- **Depth charges:** 30, 15 or 50
+- **Torpedoes:** on or off
+- **The submarine moves:** on or off
+
+Only games with the original's own choices, which are named first, count for
+its high scores.
+
+The sounds and speech for blind players are on at first. Turn them off in
+Settings, under Sounds for blind players, and only the sounds of the handheld
+are left.
+
+[RESEARCH.md](RESEARCH.md) says how the original was studied and what is not
+known.
+
+## How to play the new kinds
+
+Choose one in Options, under Kind of game. Their practice is there too, under
+Practice for the new kinds of game.
 
 1. Press the Space bar to start.
 2. Press P. The echo tells you the direction, and then the distance.
@@ -36,7 +98,7 @@ New to the game? Open Practice, then Learn the sounds.
 5. Think ahead. The target keeps moving while your marker sinks.
 6. When you hear an alarm, a pulse is coming. Move out of its way.
 
-## Keys
+## Keys of the new kinds
 
 | Key | What it does |
 |---|---|
@@ -56,7 +118,7 @@ New to the game? Open Practice, then Learn the sounds.
 
 The question keys never change the game.
 
-## Rules
+## Rules of the new kinds
 
 - The water has 10 columns and 8 rows. You start in the south.
 - **Active sonar** tells one of eight directions, and a rough distance. It
@@ -81,7 +143,7 @@ The question keys never change the game.
 | Standard | 3 steps | 1.4 seconds | 1.7 seconds | 8 to 14 seconds |
 | Challenging | 4 steps | 1.8 seconds | 1.1 seconds | 5 to 9 seconds |
 
-## Kinds of games
+## The new kinds of games
 
 - **Standard search** and **Challenge search:** each keeps its own high score.
 - **Rescue the drones:** find lost survey drones and drop beacons. Nothing
@@ -159,7 +221,10 @@ line](https://cli.github.com/).
 
 ## Files
 
-- `game.py`: the rules, with no sound, picture or keys
+- `classic.py`: the rules of the original, with no sound, picture or keys
+- `handheld.py`: the keys, words and sounds of the original
+- `original.py`: starts the original or a newer kind of game
+- `game.py`: the rules of the new kinds of game
 
 - `engine.py`: the steady clock under the rules
 - `main.py`: this game's keys, words and use of sounds
@@ -184,6 +249,5 @@ The installer also contains Python, pygame-ce (LGPL), numpy,
 accessible_output2 and other libraries under their own licenses. Their texts
 are in the `licenses` folder where the game is installed.
 
-This is a new game in the style of the late 1970s. It is not connected with
-Mattel or any other maker, and contains no part of their programs, manuals or
-artwork.
+This is a fan-made game. It is not connected with Mattel, and contains no part
+of its programs, manuals, recordings or artwork.

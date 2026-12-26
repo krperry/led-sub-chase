@@ -139,6 +139,52 @@ def over() -> np.ndarray:
                pulse(185, 0.9, 0.4, 0.4, 0.05))
 
 
+# ---- the original game ---------------------------------------------------
+THREE_ROWS = (247, 392, 622)             # from the bottom to the top
+
+
+def ship_step(row: int) -> np.ndarray:
+    return mix(soft(THREE_ROWS[row], 0.09, 0.6), noise(0.07, 0.2, 0.01, 10))
+
+
+def torpedo_runs(row: int, yours: bool) -> np.ndarray:
+    """A hiss with the note of the row. In your row it beeps high."""
+    part = mix(noise(0.09, 0.35, 0.01, 3), pulse(THREE_ROWS[row], 0.09, 0.4,
+                                                 0.2))
+    if yours:
+        high = pulse(1500, 0.03, 0.6, 0.2)
+        part = mix(part, join(high, silence(0.02), high))
+    return part
+
+
+def ship_hit() -> np.ndarray:
+    return mix(fall_off(noise(0.6, 0.8, 0.002, 12)), slide(300, 50, 0.5, 0.6))
+
+
+def no_way() -> np.ndarray:
+    return join(soft(75, 0.05, 0.8), silence(0.02), soft(75, 0.05, 0.8))
+
+
+# These stand for the sounds of 1978. The manual tells what they were like.
+def sonar_beep() -> np.ndarray:
+    return pulse(1000, 0.07, 0.42, 0.5)
+
+
+def sinking() -> np.ndarray:
+    """A fast, steady beep."""
+    return join(*(part for _ in range(12) for part in (
+        pulse(1600, 0.04, 0.42, 0.5), silence(0.03))))
+
+
+def miss_tune() -> np.ndarray:
+    return join(*(pulse(note, 0.09, 0.4, 0.5) for note in (784, 659, 523)))
+
+
+def end_tune() -> np.ndarray:
+    return join(*(pulse(note, 0.15, 0.4, 0.5)
+                  for note in (1047, 784, 659, 784, 523, 392)))
+
+
 # ---- the opening announcement --------------------------------------------
 def intro_start() -> np.ndarray:
     """Waves, and a ping whose echo is far away."""

@@ -1,33 +1,48 @@
 # Research
 
-LED Sub Chase is a new design. This says what was read about the handhelds
-that inspired it, and what is different on purpose.
+The game that Play starts is Mattel's Sub Chase of 1978. This says what is
+known about it, how it was found, and what is a guess.
 
 ## Sources
 
-Read on 24 December 2026:
+Read on 24 and 25 December 2026:
 
+- **Manual:** [Internet
+  Archive](https://archive.org/details/manuals-handheld-games-Mattel-SubChase)
+- **Video:** [YouTube,
+  8LkDsir-l4E](https://www.youtube.com/watch?v=8LkDsir-l4E), without sound,
+  used for the field
 - [Handheld Empire's list of Mattel
   games](https://handheldempire.com/manufacturer.jsp?manufacturer=40)
 
-Not available to the program that did the research, so nothing here relies on
-them:
+## How it plays
 
-- [MobyGames on Sub Chase](https://www.mobygames.com/game/144657/sub-chase/)
-  and [its
-  releases](https://www.mobygames.com/game/144657/sub-chase/releases/)
-- [Toy Tales on the 1979 Mattel Electronics
-  catalogue](https://toytales.ca/mattel-electronics-catalogue-1979/)
+| Fact | Finding | Source |
+|---|---|---|
+| Lights | 7 columns by 3 rows, and 2 digits | manual, video |
+| Slow beep | the submarine is one column to the left or right | manual |
+| Fast beep | it is in your column: above, below or under you | manual |
+| Depth charges | 30 | manual |
+| Points | 5, 3, 2 and then 1, for the first, second, third and later tries | manual |
+| Torpedoes | one or two dots cross a row from either side; a hit ends the game | manual, video |
 
-## What the sources say
+## Guesses
 
-Mattel sold an LED handheld named Sub Chase. Handheld Empire gives model 2937,
-1978, for one player, with one 9-volt battery. No source that could be read
-describes its rules.
+- All speeds: of the beeps, of the submarine, and of the torpedoes
+- How often a torpedo comes, and how often it is in your row
+- A torpedo always starts at least 3 columns away from you.
+- The notes of all sounds
 
-## Different on purpose
+## Not in the original
 
-Everything about play is an original choice for this game:
+- Other speeds, 15 or 50 depth charges, no torpedoes, and a submarine that
+  stays
+- The sounds that tell a blind player what the lights show, and all speech.
+  One setting turns them off.
+
+## The new kinds of game
+
+They are not from any handheld. These are their own ideas:
 
 - The target is never shown, not even to sighted players
 - Two kinds of sonar, one with directions and one with distance only
@@ -47,5 +62,6 @@ Everything about play is an original choice for this game:
   Football, by the same author, under the MIT License.
 - **Icon:** drawn by `picture.py`.
 
-No program, manual, picture or sound of an old handheld was copied or run for
-this game.
+No program, picture or recording of the handheld is in this game. Its sounds
+are made again from arithmetic. The manual and the videos were only used to
+learn how it plays.

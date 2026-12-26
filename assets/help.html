@@ -24,30 +24,61 @@ li { margin: .4rem 0; }
 <ul>
 <li><a href="#start">Start</a></li>
 <li><a href="#how-to-play">How to play</a></li>
-<li><a href="#keys">Keys</a></li>
-<li><a href="#rules">Rules</a></li>
-<li><a href="#kinds-of-games">Kinds of games</a></li>
+<li><a href="#options">Options</a></li>
+<li><a href="#how-to-play-the-new-kinds">How to play the new kinds</a></li>
+<li><a href="#keys-of-the-new-kinds">Keys of the new kinds</a></li>
+<li><a href="#rules-of-the-new-kinds">Rules of the new kinds</a></li>
+<li><a href="#the-new-kinds-of-games">The new kinds of games</a></li>
 <li><a href="#settings">Settings</a></li>
 <li><a href="#menus">Menus</a></li>
 <li><a href="#by-ear">Playing LED Sub Chase by ear</a></li>
 </ul>
 </nav>
-<p>A sonar search game in the style of the LED handhelds of the late 1970s. A target hides under 80 squares of water, and nobody can see it. You find it by listening to your sonar, or by reading the same sonar as lights. Blind and sighted players get exactly the same clues.</p>
-<p>It is a make-believe game about listening. It is not a model of real sonar or of anything military.</p>
+<p>Mattel's Sub Chase of 1978, made again for blind and sighted players. You can play it entirely by ear. Sighted players get a screen made of lights. Both play the same game by the same rules.</p>
+<p>Nobody can see the submarine. The handheld told its place by beeps, and so does this game.</p>
+<p>Play starts the original. Everything that is different from it is a choice in Options, such as newer kinds of game.</p>
 <h2 id="start">Start</h2>
 <p>On Windows, download the installer from the <a href="https://github.com/krperry/led-sub-chase/releases/latest">latest release</a> and run it. You do not need Python or an administrator password. The installer is not signed, so Windows may warn about it.</p>
 <p>To run from the source code instead, install <a href="https://docs.astral.sh/uv/">uv</a> and use:</p>
 <pre><code>uv run main.py</code></pre>
 <p>It speaks through JAWS, NVDA or another running screen reader, and uses Windows speech if there is none.</p>
-<p>New to the game? Open Practice, then Learn the sounds. <a href="#by-ear">ACCESSIBILITY.md</a> teaches the whole game by ear.</p>
+<p>New to the game? Open Help, then Learn the sounds. <a href="#by-ear">ACCESSIBILITY.md</a> teaches the whole game by ear.</p>
 <h2 id="how-to-play">How to play</h2>
+<p>The sea has 7 columns and 3 rows. Your ship starts in the middle. Press Space to start. Each press of an arrow is one step.</p>
+<p>Your steps have a note for the row, low at the bottom and high at the top, and you hear the column from left to right.</p>
+<p>Silence means that the submarine is far away. Slow beeps mean that it is in the column to your left or right. Fast beeps mean that it is in your column: above you, below you, or right under your ship.</p>
+<p>Space drops a depth charge under your ship. You have 30 for the whole game. A hit on the first try is 5 points, on the second 3, on the third 2, and later 1. Then there is a new submarine.</p>
+<p>The submarine moves about every 3 seconds. So when the beeps change, follow it.</p>
+<p>Watch out for torpedoes! They cross the sea from one side to the other and hiss in the note of their row. If you hear quick high beeps, it is in your row. Go up or down at once! If it hits you, the game is over.</p>
+<p>To ask: S for the points and depth charges, L for your place, T for the torpedo, B for the beeps, and G for everything.</p>
+<table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Space bar</th><td>Start. Then drop a depth charge.</td></tr>
+<tr><th scope="row">Arrows</th><td>One step for each press</td></tr>
+<tr><th scope="row">S</th><td>Points and depth charges</td></tr>
+<tr><th scope="row">L</th><td>Your place</td></tr>
+<tr><th scope="row">B</th><td>What the beeps mean now</td></tr>
+<tr><th scope="row">T</th><td>The torpedo</td></tr>
+<tr><th scope="row">G</th><td>Everything about the game</td></tr>
+<tr><th scope="row">Backspace</th><td>The last message again</td></tr>
+<tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr>
+<tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr></tbody></table>
+<h2 id="options">Options</h2>
+<ul><li><strong>Kind of game:</strong> the original, or one of the newer kinds below</li>
+<li><strong>Speed:</strong> regular, half speed, 50 percent faster or super fast</li>
+<li><strong>Depth charges:</strong> 30, 15 or 50</li>
+<li><strong>Torpedoes:</strong> on or off</li>
+<li><strong>The submarine moves:</strong> on or off</li></ul>
+<p>Only games with the original's own choices, which are named first, count for its high scores.</p>
+<p>The sounds and speech for blind players are on at first. Turn them off in Settings, under Sounds for blind players, and only the sounds of the handheld are left.</p>
+<p>RESEARCH.md says how the original was studied and what is not known.</p>
+<h2 id="how-to-play-the-new-kinds">How to play the new kinds</h2>
+<p>Choose one in Options, under Kind of game. Their practice is there too, under Practice for the new kinds of game.</p>
 <ol><li>Press the Space bar to start.</li>
 <li>Press P. The echo tells you the direction, and then the distance.</li>
 <li>Steer that way with the arrow keys, and ping again.</li>
 <li>When you are near, hold the Space bar, aim with the arrow keys, and let go. Or just tap it to drop a marker right below you.</li>
 <li>Think ahead. The target keeps moving while your marker sinks.</li>
 <li>When you hear an alarm, a pulse is coming. Move out of its way.</li></ol>
-<h2 id="keys">Keys</h2>
+<h2 id="keys-of-the-new-kinds">Keys of the new kinds</h2>
 <table><thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">Arrows</th><td>Steer. Up is north and right is east. Hold one to keep moving.</td></tr>
 <tr><th scope="row">P</th><td>Active sonar: send a ping</td></tr>
 <tr><th scope="row">Space bar</th><td>Tap to drop a marker below you. Hold it and press arrows to aim up to 2 steps away, then let go.</td></tr>
@@ -62,7 +93,7 @@ li { margin: .4rem 0; }
 <tr><th scope="row">F1</th><td>What to do now. Press it again for the full help page.</td></tr>
 <tr><th scope="row">Escape</th><td>Stop the game and open the game menu</td></tr></tbody></table>
 <p>The question keys never change the game.</p>
-<h2 id="rules">Rules</h2>
+<h2 id="rules-of-the-new-kinds">Rules of the new kinds</h2>
 <ul><li>The water has 10 columns and 8 rows. You start in the south.</li>
 <li><strong>Active sonar</strong> tells one of eight directions, and a rough distance. It needs 2 seconds to charge. The target may hear it and turn, and it may send its next pulse sooner.</li>
 <li><strong>Passive sonar</strong> knocks by itself, quicker when the target is nearer. It does not tell the direction.</li>
@@ -73,7 +104,7 @@ li { margin: .4rem 0; }
 <table><thead><tr><th scope="col">Difficulty</th><th scope="col">One bell means</th><th scope="col">Marker sinks for</th><th scope="col">Target moves every</th><th scope="col">Pulses every</th></tr></thead><tbody><tr><th scope="row">Easy</th><td>2 steps</td><td>1 second</td><td>2.4 seconds</td><td>12 to 18 seconds</td></tr>
 <tr><th scope="row">Standard</th><td>3 steps</td><td>1.4 seconds</td><td>1.7 seconds</td><td>8 to 14 seconds</td></tr>
 <tr><th scope="row">Challenging</th><td>4 steps</td><td>1.8 seconds</td><td>1.1 seconds</td><td>5 to 9 seconds</td></tr></tbody></table>
-<h2 id="kinds-of-games">Kinds of games</h2>
+<h2 id="the-new-kinds-of-games">The new kinds of games</h2>
 <ul><li><strong>Standard search</strong> and <strong>Challenge search:</strong> each keeps its own high score.</li>
 <li><strong>Rescue the drones:</strong> find lost survey drones and drop beacons. Nothing attacks you.</li>
 <li><strong>Custom search:</strong> choose the difficulty, time, markers, and whether pulses come.</li>
@@ -93,8 +124,15 @@ li { margin: .4rem 0; }
 <p>Use Up and Down Arrow or Tab, then Enter or Right Arrow. Left Arrow or Escape goes back. The mouse also works, but is never needed. Leaving the window stops the game. When you go on, three ticks count you in.</p>
 <h2 id="by-ear">Playing LED Sub Chase by ear</h2>
 <p>You need no sight, no stereo and no fast speech to play. The sounds and the picture show the same game at the same moment. Neither tells more than the other, and playing by ear is not an easier game.</p>
-<h3 id="the-first-ten-minutes">The first ten minutes</h3>
-<ol><li>In the main menu, open Practice, then Learn the sounds. Play the eight echoes. Rising is north, falling is south, level is straight east or west.</li>
+<h3 id="the-original-game-by-ear">The original game by ear</h3>
+<ol><li>In Options, turn off Torpedoes and The submarine moves. Choose Play, and press the Space bar.</li>
+<li>Go left or right until you hear beeps. Slow beeps mean that the submarine is in the next column, to your left or right.</li>
+<li>Go one way. If the beeps get fast, you are in its column. If they stop, go back the other way.</li>
+<li>Press the Space bar. If you miss, go up or down and try again.</li>
+<li>Then turn the two options on again. If you hear quick high beeps, a torpedo is in your row. Go up or down at once.</li></ol>
+<p>F1 tells you what to do at any time. The rest of this page is about the new kinds of game. Their practice is in Options, under Practice for the new kinds of game.</p>
+<h3 id="the-first-ten-minutes-with-the-new-kinds">The first ten minutes with the new kinds</h3>
+<ol><li>In Options, choose a new kind of game. In Help, open Learn the sounds. Play the eight echoes. Rising is north, falling is south, level is straight east or west.</li>
 <li>Go back and open Target standing still. Press Space to start, then P. Listen for the direction, then count the bells.</li>
 <li>Steer that way and press P again. With one bell, tap the Space bar.</li>
 <li>Open Distance only. Steer until the knocks are as quick as they get.</li>
@@ -161,7 +199,7 @@ li { margin: .4rem 0; }
 <li><strong>One sound hides another:</strong> turn that kind of sound down under Settings, then Volumes.</li>
 <li><strong>Lost in a game:</strong> press Escape. Everything stops, and stays stopped until you go on.</li></ul>
 <h3 id="what-has-not-been-tested">What has not been tested</h3>
-<p>The automatic tests check that sounds match the game, and that a scripted player can play using only the sounds. When this was written, no blind person had tested version 1.0.0. Nor had it been tried with each screen reader, or by a person judging whether the sounds are pleasant and easy to tell apart. Please report what you find at <a href="https://github.com/krperry/led-sub-chase/issues">the project's issues page</a>.</p>
+<p>The automatic tests check that sounds match the game, and that a scripted player can play using only the sounds. When this was written, no blind person had tested version 1.1.0. Nor had it been tried with each screen reader, or by a person judging whether the sounds are pleasant and easy to tell apart. Please report what you find at <a href="https://github.com/krperry/led-sub-chase/issues">the project's issues page</a>.</p>
 </main>
 </body>
 </html>

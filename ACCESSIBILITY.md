@@ -4,10 +4,27 @@ You need no sight, no stereo and no fast speech to play. The sounds and the
 picture show the same game at the same moment. Neither tells more than the
 other, and playing by ear is not an easier game.
 
-## The first ten minutes
+## The original game by ear
 
-1. In the main menu, open Practice, then Learn the sounds. Play the eight
-   echoes. Rising is north, falling is south, level is straight east or west.
+1. In Options, turn off Torpedoes and The submarine moves. Choose Play, and
+   press the Space bar.
+2. Go left or right until you hear beeps. Slow beeps mean that the submarine
+   is in the next column, to your left or right.
+3. Go one way. If the beeps get fast, you are in its column. If they stop, go
+   back the other way.
+4. Press the Space bar. If you miss, go up or down and try again.
+5. Then turn the two options on again. If you hear quick high beeps, a torpedo
+   is in your row. Go up or down at once.
+
+F1 tells you what to do at any time. The rest of this page is about the new
+kinds of game. Their practice is in Options, under Practice for the new kinds
+of game.
+
+## The first ten minutes with the new kinds
+
+1. In Options, choose a new kind of game. In Help, open Learn the sounds. Play
+   the eight echoes. Rising is north, falling is south, level is straight east
+   or west.
 2. Go back and open Target standing still. Press Space to start, then P.
    Listen for the direction, then count the bells.
 3. Steer that way and press P again. With one bell, tap the Space bar.
@@ -127,7 +144,7 @@ Backspace says the last message again.
 
 The automatic tests check that sounds match the game, and that a scripted
 player can play using only the sounds. When this was written, no blind person
-had tested version 1.0.0. Nor had it been tried with each screen reader, or by
+had tested version 1.1.0. Nor had it been tried with each screen reader, or by
 a person judging whether the sounds are pleasant and easy to tell apart.
 Please report what you find at [the project's issues
 page](https://github.com/krperry/led-sub-chase/issues).
