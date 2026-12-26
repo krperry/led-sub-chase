@@ -11,7 +11,8 @@ import shell
 from classic import (BETWEEN, CHARGES, COLUMNS, DOWN, FAR, FAST, LEFT, LIVE,
                      OVER, READY, RIGHT, ROWS, SEA, SLOW, TORPEDO, UP, WAYS,
                      Original, Rules)
-from original import KIND, SPEED
+from gamemenu import TYPE
+from original import SPEED
 
 
 def hunting(sub=(0, 0), ship=(3, 1), **more):
@@ -124,13 +125,13 @@ def app(tmp_path):
     return app
 
 
-def test_play_starts_the_original_unless_another_kind_is_chosen(tmp_path):
+def test_play_starts_the_original_unless_extended_is_chosen(tmp_path):
     app = make_app(tmp_path)
     app.welcoming = False
     app.key(pygame.K_RETURN)
     assert app.original and app.game.rules == Rules()
     app.leave_game()
-    app.chosen[KIND] = list(main.App.KINDS)[1]
+    app.chosen[TYPE] = main.EXTENDED
     app.actions()["Play"]()
     assert app.original is None and app.HINT == main.App.HINT
 

@@ -35,7 +35,7 @@ HELP = [
     "To ask: S for the points and depth charges, L for your place, T for the "
     "torpedo, B for the beeps, and G for everything.",
     "Options changes the speed, the depth charges, the torpedoes and the "
-    "submarine. Kind of game has the newer searches, with sonar. "
+    "submarine. Game type has the newer searches, with sonar. "
     f"{INDICATORS}, in Settings, turns the added sounds and speech off.",
 ]
 

@@ -258,20 +258,20 @@ def test_a_rescue_has_its_own_words(app):
     assert app.game.state in (SHOW, LIVE)
 
 
+ALL_GAMES = [*(name for names in main.App.GAMES.values()
+               for name in names), *main.App.PAGES[main.DRILLS]]
+
+
 def test_every_kind_of_game_starts_and_draws(app):
-    kinds = [*main.App.KINDS, *main.App.PAGES.get(main.DRILLS, [])]
-    for kind in kinds:
-        for line in ("Play" if kind in main.App.KINDS else kind,):
-            app.chosen[main.KIND] = (kind if line == "Play" else
-                                     main.ORIGINAL)
-            if line in app.actions():
-                app.leave_game()
-                app.actions()[line]()
-                assert app.page == "game", line
-                press(app, pygame.K_SPACE)
-                press(app, pygame.K_p)
-                run_for(app, 3)
-                app.draw()
+    for line in ALL_GAMES:
+        if line in app.actions():
+            app.leave_game()
+            app.actions()[line]()
+            assert app.page == "game", line
+            press(app, pygame.K_SPACE)
+            press(app, pygame.K_p)
+            run_for(app, 3)
+            app.draw()
 
 
 def test_marker_timing_shows_and_sounds_the_target(app):

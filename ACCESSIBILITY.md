@@ -16,15 +16,15 @@ other, and playing by ear is not an easier game.
 5. Then turn the two options on again. If you hear quick high beeps, a torpedo
    is in your row. Go up or down at once.
 
-F1 tells you what to do at any time. The rest of this page is about the new
-kinds of game. Their practice is in Options, under Practice for the new kinds
-of game.
+F1 tells you what to do at any time. The rest of this page is about the
+extended games. Their practice is in Options, under Practice, when Game type
+is extended.
 
-## The first ten minutes with the new kinds
+## The first ten minutes with the extended games
 
-1. In Options, choose a new kind of game. In Help, open Learn the sounds. Play
-   the eight echoes. Rising is north, falling is south, level is straight east
-   or west.
+1. In the main menu, set Game type to extended. In Help, open Learn the
+   sounds. Play the eight echoes. Rising is north, falling is south, level is
+   straight east or west.
 2. Go back and open Target standing still. Press Space to start, then P.
    Listen for the direction, then count the bells.
 3. Steer that way and press P again. With one bell, tap the Space bar.

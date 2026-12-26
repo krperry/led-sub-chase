@@ -5,8 +5,10 @@ import handheld
 import shell
 from game import (BEARINGS, COLUMNS, DOWN, LEFT, LEVELS, LIVE, NOTICE,
                   OVER, READY, RIGHT, ROWS, SHOW, TURNS, UP, Game, Rules)
-from original import (DRILLS, KIND, MORE, ORIGINAL, SPEED_OPTION,
-                      OriginalFirst, lessons, newer, or_original)
+from gamemenu import (DRILLS, EXTENDED, HOW_EXTENDED, ORIGINAL,
+                      THE_ORIGINAL, choices)
+from original import (SPEED_OPTION, OriginalFirst, lessons, newer,
+                      or_original)
 from picture import Water
 from shell import LEARN, ON_OFF, QUIZ, VOLUMES, Shell, plural
 
@@ -66,7 +68,7 @@ GUIDE = [
 
 class App(OriginalFirst, Shell):
     NAME = "LED Sub Chase"
-    VERSION = "1.1.0"                    # keep the same as pyproject.toml
+    VERSION = "1.2.0"                    # keep the same as pyproject.toml
     CHANNELS = {
         "danger": "Danger volume", "sonar": "Echo volume",
         "passive": "Passive sonar volume", "ship": "Ship volume",
@@ -77,14 +79,17 @@ class App(OriginalFirst, Shell):
                     "Marker volume", "Ship volume", "Clock volume",
                     "Score volume")
     HANDHELD = handheld.Handheld
-    KINDS = {ORIGINAL: "",
-             "new, standard search": "Standard search",
-             "new, challenge search": "Challenge search",
-             "new, rescue the drones": "Rescue the drones",
-             "new, custom": "Start the custom search"}
+    GAMES = {
+        ORIGINAL: (THE_ORIGINAL,),
+        EXTENDED: ("Standard search", "Challenge search",
+                   "Rescue the drones", "Custom search")}
+    GAME_OPTIONS = {
+        ORIGINAL: [*SPEED_OPTION, *handheld.OPTIONS],
+        EXTENDED: ["Difficulty", "Seconds to play", "Markers",
+                   "Incoming pulses", DRILLS]}
     AGAIN = ("Start this game again",)
     OPTIONS = {
-        KIND: (tuple(KINDS), ORIGINAL), **SPEED_OPTION,
+        **choices(GAMES), **SPEED_OPTION,
         **handheld.OPTIONS,
         "Difficulty": (tuple(LEVELS), "standard"),
         "Seconds to play": (EVEN_TIMES, "180"),
@@ -98,20 +103,16 @@ class App(OriginalFirst, Shell):
         "Clock volume": (VOLUMES, "40"),
         "Score volume": (VOLUMES, "80")}
     PAGES = {
-        "Main menu": ["Play", "Options", "High scores", "Settings", "Help"],
-        "Options": [KIND, *SPEED_OPTION, *handheld.OPTIONS, MORE, DRILLS],
-        MORE: [
-            "Difficulty", "Seconds to play", "Markers", "Incoming pulses"],
         DRILLS: [
             "Target standing still", "Directions only", "Distance only",
             "Marker timing", "Dodging", "Moving target", "Practice guide"],
         "Help": [
-            LEARN, QUIZ, "How to play", "How to play the new kinds",
+            LEARN, QUIZ, "How to play", HOW_EXTENDED,
             "Full help page", "About"],
         "Game menu": ["Go on with the game", "Start this game again",
                       "Settings", "Help", "Leave the game"]}
     TEXTS = {
-        "How to play": handheld.HELP, "How to play the new kinds": HELP,
+        "How to play": handheld.HELP, HOW_EXTENDED: HELP,
         "Practice guide": GUIDE,
         "About": [f"{NAME}, version {VERSION}. It plays like Mattel "
                   "Electronics Sub Chase of 1978, made again from its "
@@ -149,7 +150,7 @@ class App(OriginalFirst, Shell):
             "Rescue the drones": lambda: self.start(
                 Rules("easy", rescue=True), "Find the lost drones. ",
                 "rescue"),
-            "Start the custom search": lambda: self.start(Rules(
+            "Custom search": lambda: self.start(Rules(
                 c["Difficulty"], float(c["Seconds to play"]),
                 int(c["Markers"]), pulses=c["Incoming pulses"] == "on"),
                 "Custom search. "),
