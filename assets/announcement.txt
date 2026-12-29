@@ -1,5 +1,5 @@
 Welcome to LED Sub Chase! The hunt of nineteen seventy-eight is back, in
-little red lights. Nobody can see the submarine, so everyone has to listen.
-Slow beeps, you are close. Fast beeps, drop your charge!
+little red lights. The submarine is hidden from everyone. Search the sea,
+close in, and drop your charge!
 
 Good hunting!
