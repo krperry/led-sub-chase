@@ -178,6 +178,61 @@ The Custom search uses these. The other searches have settings of their own.
 - **Practice:** Target standing still; Directions only; Distance only; Marker
   timing; Dodging; Moving target; Practice guide.
 
+## Game controller
+
+A game controller works as soon as you connect it. You never need one. The
+names are those of an Xbox controller. On a PlayStation controller, A is
+Cross, B is Circle, X is Square and Y is Triangle.
+
+### The original game
+
+| Control | What it does |
+| --- | --- |
+| Directional pad or left stick | One step for each press. |
+| A | Start. Then drop a depth charge. |
+| B | Everything about the game. |
+| X | Your place. |
+| Y | What the beeps mean now. |
+| Left bumper | The torpedo. |
+| Right bumper | Points and depth charges. |
+
+### The extended games
+
+| Control | What it does |
+| --- | --- |
+| Directional pad or left stick | Steer. Up is north and right is east. Hold one to keep moving. |
+| A | Tap to drop a marker below you. Hold it and press arrows to aim up to 2 steps away, then let go. |
+| B | Active sonar: send a ping. |
+| X | Passive sonar on or off. |
+| Y | The last echo: direction, distance and how old it is. |
+| Left bumper | Where the ship is. |
+| Right bumper | Score, targets and time left. |
+| Left trigger | Hull. |
+| Right trigger | Markers left. |
+| Right stick, up and down | Choose one of these, and press the stick to do it: Incoming pulses that you have noticed. |
+
+### In every game
+
+| Control | What it does |
+| --- | --- |
+| Start | Stop the game and open the game menu, or go on. |
+| Back | What to do now. Press it again for the full help page. |
+| Press the left stick | The last message again. |
+
+### In the menus
+
+| Control | What it does |
+| --- | --- |
+| Directional pad or left stick | Up and down choose a line. Hold it to go on. Left goes back. |
+| A | Choose the line. |
+| B | Go back. |
+| X | The last message again. |
+| Left and right bumper | The first and the last line. |
+| Back | Help. |
+
+The controller vibrates with what happens in the game, if it can. Controller
+vibration, in Settings, turns that on or off for all LED games.
+
 ## Settings
 
 The game remembers your choices and high scores in `%APPDATA%\LED Sub Chase`.
@@ -254,6 +309,8 @@ line](https://cli.github.com/).
 
 - `engine.py`: the steady clock under the rules
 - `gamemenu.py`: the main menu, with the games and their options
+- `gamepad.py` and `gamepad_keys.py`: game controllers, the same in all LED
+  games
 - `main.py`: this game's keys, words and use of sounds
 - `shell.py`: menus, speech, settings and the window
 - `sounds.py` and `waves.py`: every sound, made from arithmetic
