@@ -51,7 +51,7 @@ Watch out for torpedoes! They cross the sea from one side to the other and
 hiss in the note of their row. If you hear quick high beeps, it is in your
 row. Go up or down at once! If it hits you, the game is over.
 
-To ask: S for the points and depth charges, L for your place, T for the
+To ask: S for the points and depth charges, W for your place, T for the
 torpedo, B for the beeps, and G for everything.
 
 | Key | What it does |
@@ -59,11 +59,11 @@ torpedo, B for the beeps, and G for everything.
 | Space bar | Start. Then drop a depth charge. |
 | Arrows | One step for each press |
 | S | Points and depth charges |
-| L | Your place |
+| W | Your place |
 | B | What the beeps mean now |
 | T | The torpedo |
 | G | Everything about the game |
-| Backspace | The last message again |
+| Backspace, or Grave (`) | The last message again |
 | F1 | What to do now. Press it again for the full help page. |
 | Escape | Stop the game and open the game menu |
 
@@ -104,7 +104,7 @@ Set Game type to extended, and choose one under Extended game. Their practice
 is in Options, under Practice.
 
 1. Press the Space bar to start.
-2. Press P. The echo tells you the direction, and then the distance.
+2. Press F. The echo tells you the direction, and then the distance.
 3. Steer that way with the arrow keys, and ping again.
 4. When you are near, hold the Space bar, aim with the arrow keys, and let go.
    Or just tap it to drop a marker right below you.
@@ -116,16 +116,16 @@ is in Options, under Practice.
 | Key | What it does |
 |---|---|
 | Arrows | Steer. Up is north and right is east. Hold one to keep moving. |
-| P | Active sonar: send a ping |
+| F | Active sonar: send a ping |
 | Space bar | Tap to drop a marker below you. Hold it and press arrows to aim up to 2 steps away, then let go. |
 | T | Passive sonar on or off |
 | G | The last echo: direction, distance and how old it is |
 | S | Score, targets and time left |
 | A | Markers left |
-| H | Hull |
-| L | Where the ship is |
-| I | Incoming pulses that you have noticed |
-| Backspace | The last message again |
+| E | Hull |
+| W | Where the ship is |
+| D | Incoming pulses that you have noticed |
+| Backspace, or Grave (`) | The last message again |
 | F1 | What to do now. Press it again for the full help page. |
 | Escape | Stop the game and open the game menu |
 

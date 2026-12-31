@@ -25,9 +25,9 @@ is extended.
 1. In the main menu, set Game type to extended. In Help, open Learn the
    sounds. Play the eight echoes. Rising is north, falling is south, level is
    straight east or west.
-2. Go back and open Target standing still. Press Space to start, then P.
+2. Go back and open Target standing still. Press Space to start, then F.
    Listen for the direction, then count the bells.
-3. Steer that way and press P again. With one bell, tap the Space bar.
+3. Steer that way and press F again. With one bell, tap the Space bar.
 4. Open Distance only. Steer until the knocks are as quick as they get.
 5. Open Dodging. When you hear the alarm, move sideways.
 
@@ -127,7 +127,7 @@ Settings, then Announcements, has three choices:
 - **Short:** fewer words.
 - **Off:** only what you must act on.
 
-Backspace says the last message again.
+Backspace or Grave, the key above Tab, says the last message again.
 
 ## If something is wrong
 

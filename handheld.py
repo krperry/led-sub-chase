@@ -32,7 +32,7 @@ HELP = [
     "Watch out for torpedoes! They cross the sea from one side to the other "
     "and hiss in the note of their row. If you hear quick high beeps, it is "
     "in your row. Go up or down at once! If it hits you, the game is over.",
-    "To ask: S for the points and depth charges, L for your place, T for the "
+    "To ask: S for the points and depth charges, W for your place, T for the "
     "torpedo, B for the beeps, and G for everything.",
     "Options changes the speed, the depth charges, the torpedoes and the "
     "submarine. Game type has the newer searches, with sonar. "
@@ -42,7 +42,7 @@ HELP = [
 
 class Handheld(Base):
     """The part of the app that plays the original game."""
-    HINT = ("Arrows: move   Space: depth charge   S: score   L: place   "
+    HINT = ("Arrows: move   Space: depth charge   S: score   W: place   "
             "T: torpedo   F1: help")
     BUSY, PLAIN = (LIVE,), Rules()
 
@@ -53,7 +53,8 @@ class Handheld(Base):
 
     # ---- keys ------------------------------------------------------------
     def questions(self) -> dict:
-        return {pygame.K_s: self.score_text, pygame.K_l: self.place_text,
+        return {pygame.K_s: self.score_text, pygame.K_w: self.place_text,
+                pygame.K_l: self.place_text,
                 pygame.K_t: self.torpedo_text, pygame.K_b: self.beep_text,
                 pygame.K_g: lambda: " ".join((
                     self.score_text(), self.place_text(), self.beep_text(),

@@ -35,7 +35,7 @@ def test_a_search_by_keyboard(app):
     press(app, pygame.K_UP)
     assert app.game.ship == (4, 1) and heard(app, "step")
     app.game._target = (6, 1)
-    press(app, pygame.K_p)
+    press(app, pygame.K_f)
     run_for(app, 1.1)
     assert heard(app, "echo") == [("sonar", "echo", 0)]
     assert heard(app, "pips") == [("sonar", "pips", 1)]
@@ -71,14 +71,17 @@ def test_asking_never_changes_the_game(app):
     g.pulses = [Pulse((5, 2), (4, 0), (-1, -1), 9, True)]
     assert app.contact_text() == "No echo yet."
     g._target = (9, 7)
-    press(app, pygame.K_p)
+    press(app, pygame.K_f)
     run_for(app, 0.6)
     g.clock = 61
     for key, words in (
             (pygame.K_s, "300 points, 2 targets tagged. 1 minute 1 second"),
-            (pygame.K_a, "7 markers left."), (pygame.K_h, "Hull 2 of 3."),
+            (pygame.K_a, "7 markers left."), (pygame.K_e, "Hull 2 of 3."),
+            (pygame.K_h, "Hull 2 of 3."),
+            (pygame.K_w, "Column 5 of 10 from the west, row 1 of 8"),
             (pygame.K_l, "Column 5 of 10 from the west, row 1 of 8"),
             (pygame.K_g, "North east, 7 to 9 steps, 0 seconds ago."),
+            (pygame.K_d, "Pulse: 2 north, 1 east."),
             (pygame.K_i, "Pulse: 2 north, 1 east.")):
         before = (g.state, g.ship, g.clock, g.ticks, g.markers)
         app.key(key)
@@ -121,7 +124,7 @@ def test_the_bells_and_the_lights_show_the_same_range(app):
     for target, band in (((4, 2), 1), ((4, 5), 2), ((4, 7), 3)):
         app.game._target, app.game.recharge = target, 0
         app.played.clear()
-        press(app, pygame.K_p)
+        press(app, pygame.K_f)
         run_for(app, 1.1)
         assert heard(app, "pips")[0][2] == app.game.contact.band == band
 
@@ -146,7 +149,7 @@ def test_a_pulse_is_the_most_urgent_sound(app):
     app.game.pulses = [Pulse((4, 4), (4, 0), (0, -1), 0.02)]
     run_for(app, 0.03)
     assert heard(app, "alarm") == [("danger", "alarm", 3)]
-    press(app, pygame.K_p, pygame.K_LEFT)
+    press(app, pygame.K_f, pygame.K_LEFT)
     assert app.channels["danger"].get_busy()
     run_for(app, 0.5)
     assert heard(app, "incoming") == [("danger", "incoming", 2)]
@@ -191,7 +194,7 @@ def search_by_ear(app, seconds):
             press(app, ways[moves.pop(0)])
             wait = 32
         elif not moves and wait < -20 and app.game.recharge <= 0:
-            press(app, pygame.K_p)
+            press(app, pygame.K_f)
             wait = 120
     return app.game
 
@@ -269,7 +272,7 @@ def test_every_kind_of_game_starts_and_draws(app):
             app.actions()[line]()
             assert app.page == "game", line
             press(app, pygame.K_SPACE)
-            press(app, pygame.K_p)
+            press(app, pygame.K_f)
             run_for(app, 3)
             app.draw()
 

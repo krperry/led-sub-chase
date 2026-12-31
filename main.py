@@ -14,6 +14,7 @@ from shell import LEARN, ON_OFF, QUIZ, VOLUMES, Shell, plural
 
 ARROWS = {pygame.K_UP: UP, pygame.K_DOWN: DOWN, pygame.K_LEFT: LEFT,
           pygame.K_RIGHT: RIGHT}
+PING = pygame.K_f, pygame.K_p          # the left hand is free for the first one
 MIDDLE = (COLUMNS - 1) / 2               # for left and right of the water
 EVEN_TIMES = ("60", "120", "180", "300")
 
@@ -27,9 +28,9 @@ HELP = [
     "Passive sonar knocks by itself. The nearer the target, the higher and "
     "quicker the knocks. It does not tell the direction. T turns it off and "
     "on.",
-    "Press P for active sonar. The echo tells the direction. A rising sound "
-    "means north and a falling one south. Left is west, right is east. A "
-    "level sound is straight west or east.",
+    "Press F, for find, for active sonar. The echo tells the direction. A "
+    "rising sound means north and a falling one south. Left is west, right is "
+    "east. A level sound is straight west or east.",
     "After the echo, count the bells. One bell means near. On standard, each "
     "bell is 3 steps. The sonar needs 2 seconds to charge again. The target "
     "may hear your ping and change its mind about where to go.",
@@ -43,16 +44,16 @@ HELP = [
     "an alarm, then a buzz each half second. It is higher when the pulse is "
     "north of you, and on the side it comes from. A pulse goes straight "
     "through where you were. Move out of its way. Three hits end the game.",
-    "To ask: G for the last echo, S for score and time, A for markers left, "
-    "H for the hull, L for where you are, I for incoming pulses. Backspace "
-    "says the last message again.",
+    "To ask: G for the last echo, S for score and time, A for markers left, E "
+    "for the hull, W for where you are, D for incoming pulses. Backspace or "
+    "Grave, the key above Tab, says the last message again.",
     "In a rescue you look for lost survey drones and drop beacons. Nothing "
     "attacks you. Escape stops the game and opens the game menu. F1 tells "
     "you what to do now. Press it again for the full help.",
 ]
 GUIDE = [
     "Start with Learn the sounds. Learn the eight echoes first.",
-    "In Target standing still, press P, listen, and go that way. When you "
+    "In Target standing still, press F, listen, and go that way. When you "
     "hear one bell, ping again until the direction changes behind you. Then "
     "drop a marker.",
     "In Directions only, the echo has no bells. Take a ping, move to the "
@@ -68,7 +69,7 @@ GUIDE = [
 
 class App(OriginalFirst, Shell):
     NAME = "LED Sub Chase"
-    VERSION = "1.5.0"                    # keep the same as pyproject.toml
+    VERSION = "1.6.0"                    # keep the same as pyproject.toml
     CHANNELS = {
         "danger": "Danger volume", "sonar": "Echo volume",
         "passive": "Passive sonar volume", "ship": "Ship volume",
@@ -124,7 +125,7 @@ class App(OriginalFirst, Shell):
         "standard": "Standard search: {} points",
         "challenge": "Challenge search: {} points",
         "rescue": "Rescue: {} points"}
-    HINT = ("Arrows: steer   P: ping   Space: drop, hold to aim   G: last "
+    HINT = ("Arrows: steer   F: ping   Space: drop, hold to aim   G: last "
             "echo   F1: help   Esc: menu")
     game: Game | None
 
@@ -185,8 +186,10 @@ class App(OriginalFirst, Shell):
     def game_key(self, key):
         g = self.game
         ask = {pygame.K_s: self.score_text, pygame.K_a: self.markers_text,
-               pygame.K_h: self.hull_text, pygame.K_l: self.place_text,
-               pygame.K_g: self.contact_text, pygame.K_i: self.pulses_text}
+               pygame.K_e: self.hull_text, pygame.K_h: self.hull_text,
+               pygame.K_w: self.place_text, pygame.K_l: self.place_text,
+               pygame.K_g: self.contact_text, pygame.K_d: self.pulses_text,
+               pygame.K_i: self.pulses_text}
         if key in ask:
             self.say(ask[key]())
         elif key == pygame.K_t:
@@ -200,7 +203,7 @@ class App(OriginalFirst, Shell):
             if key in (pygame.K_RETURN, pygame.K_SPACE):
                 self.be_quiet()
                 g.begin()
-            elif key in ARROWS or key == pygame.K_p:
+            elif key in ARROWS or key in PING:
                 self.play("ship", "not_now")
         elif key in ARROWS:
             if g.aim is not None:
@@ -211,7 +214,7 @@ class App(OriginalFirst, Shell):
                 g.hold(ARROWS[key])
         elif key == pygame.K_SPACE:
             g.take_aim()
-        elif key == pygame.K_p:
+        elif key in PING:
             g.ping()
         self.show_events()
 
@@ -444,7 +447,7 @@ class App(OriginalFirst, Shell):
             return "The game is over. Press Enter for the menu."
         if g.state == READY:
             return "Press the Space bar to start."
-        ping = ("Press P and listen where the echo comes from. "
+        ping = ("Press F and listen where the echo comes from. "
                 if g.rules.ping else "")
         return (f"{ping}Steer with the arrow keys. When you are near, tap "
                 "the Space bar to drop a marker, or hold it and aim with "

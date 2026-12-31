@@ -82,7 +82,7 @@ class Water(Panel):
             self.text(surface, f"{age} second{'s' * (age != 1)} ago",
                       (cx, 556), 22)
         charged = game.recharge <= 0 and game.rules.ping
-        self.text(surface, "P: PING READY" if charged else "RECHARGING"
+        self.text(surface, "F: PING READY" if charged else "RECHARGING"
                   if game.rules.ping else "NO PING HERE", (cx, 610), 22,
                   YELLOW if charged else WHITE)
         level = (0 if game.passive_band is None or not game.passive_on
